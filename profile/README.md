@@ -23,11 +23,9 @@ Targa keeps Telegram groups and channels clean. It checks for fake admins, looka
 
 Small libraries from the work behind Targa, for anyone building moderation tools:
 
-| | Python | JavaScript / TypeScript |
-|---|---|---|
-| Look-alike names and domains | [targa-lookalike](https://github.com/targaxyz/targa-lookalike) | [targa-lookalike-js](https://github.com/targaxyz/targa-lookalike-js) |
-| Text tricks that hide words from filters | [targa-unmask](https://github.com/targaxyz/targa-unmask) | [targa-unmask-js](https://github.com/targaxyz/targa-unmask-js) |
-| Every link in a Telegram message | [targa-links](https://github.com/targaxyz/targa-links) | [targa-links-js](https://github.com/targaxyz/targa-links-js) |
+- **Look-alike names and domains:** [Python](https://github.com/targaxyz/targa-lookalike) · [JavaScript](https://github.com/targaxyz/targa-lookalike-js)
+- **Text tricks that hide words from filters:** [Python](https://github.com/targaxyz/targa-unmask) · [JavaScript](https://github.com/targaxyz/targa-unmask-js)
+- **Every link in a Telegram message:** [Python](https://github.com/targaxyz/targa-links) · [JavaScript](https://github.com/targaxyz/targa-links-js)
 
 ### Research
 
