@@ -3,7 +3,7 @@
 
   # Targa
 
-  **The anti-spam bot for Telegram, built for the age of automated spam.**
+  **The AI-powered anti-spam bot for Telegram.**
 
   [targa.dev](https://targa.dev) · [Add to Telegram](https://t.me/HeyTargaBot) · [X](https://x.com/targapraetorian)
 </div>
