@@ -1,0 +1,66 @@
+# Shared checks for the Rust tool repos (targa-*-rs). Call it from a repo with:
+#   jobs:
+#     ci:
+#       uses: targaxyz/.github/.github/workflows/rust-ci.yml@main
+#       with:
+#         msrv: "1.71"
+name: rust-ci
+on:
+  workflow_call:
+    inputs:
+      msrv:
+        description: Minimum supported Rust version; keep equal to rust-version in Cargo.toml
+        type: string
+        required: true
+      features:
+        description: Also run clippy and the tests with --all-features
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  test:
+    name: ${{ matrix.toolchain }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, "${{ inputs.msrv }}"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - if: inputs.features
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - if: inputs.features
+        run: cargo test --locked --all-features
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo doc --locked --no-deps --all-features
+  package:
+    # What would be uploaded to crates.io builds on its own.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo package --locked
+  audit:
+    # Known-vulnerable dependencies (RustSec advisory database).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-audit --locked
+      - run: cargo audit
