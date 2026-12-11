@@ -51,9 +51,9 @@ From $8 a month, [paid plans](https://targa.dev/pricing) add Targa's comprehensi
 
 Small libraries from the work behind Targa, for anyone building moderation tools:
 
-- **Look-alike names and domains:** [Python](https://github.com/targaxyz/targa-lookalike) · [JavaScript](https://github.com/targaxyz/targa-lookalike-js)
-- **Text tricks that hide words from filters:** [Python](https://github.com/targaxyz/targa-unmask) · [JavaScript](https://github.com/targaxyz/targa-unmask-js)
-- **Every link in a Telegram message:** [Python](https://github.com/targaxyz/targa-links) · [JavaScript](https://github.com/targaxyz/targa-links-js)
+- **Look-alike names and domains:** [Python](https://github.com/targaxyz/targa-lookalike-py) · [JavaScript](https://github.com/targaxyz/targa-lookalike-js)
+- **Text tricks that hide words from filters:** [Python](https://github.com/targaxyz/targa-unmask-py) · [JavaScript](https://github.com/targaxyz/targa-unmask-js)
+- **Every link in a Telegram message:** [Python](https://github.com/targaxyz/targa-links-py) · [JavaScript](https://github.com/targaxyz/targa-links-js)
 
 ### Research
 
